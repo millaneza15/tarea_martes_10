@@ -1,0 +1,149 @@
+* {
+    box-sizing: border-box; /* Para que el padding no afecte el tamaño */
+    margin: 0;
+    padding: 5px;
+}
+
+body {
+    background-color: #f26b4e; /* El rojo/naranja del fondo */
+}
+
+.padre {
+    display: grid;
+    grid-gap: 10px;
+    height: 98vh;
+    grid-template-columns: 1fr 1fr 1fr;
+    /* Definimos 7 filas para alinear bien los laterales con el centro */
+    grid-template-rows: 1.5fr 1fr 1fr 1fr 1fr 1fr 1.5fr;
+    grid-template-areas:
+        "caja1  caja1  caja1"
+        "caja2  caja3  caja4"
+        "caja5  caja5  caja6"
+        "caja5  caja5  caja7"
+        "caja5  caja5  caja8"
+        "caja5  caja5  caja11"
+        "caja9  caja10 caja11";
+}
+/*el comando mostrado hace que los divs hijos agarren las caracteristica del class padre haci reducimos el codigo
+ y para probar estos comandos y ser mas eficaz */
+.padre > div {
+    background-color: #d8e45f; /* Verde amarillento */
+    border-radius: 4px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: sans-serif;
+}
+
+/* Áreas específicas */
+.caja1 { grid-area: caja1; }
+.caja2 { grid-area: caja2; }
+.caja3 { grid-area: caja3; }
+.caja4 { grid-area: caja4; }
+.caja6 { grid-area: caja6; }
+.caja7 { grid-area: caja7; }
+.caja8 { grid-area: caja8; }
+.caja9 { grid-area: caja9; }
+.caja10 { grid-area: caja10; }
+.caja11 { grid-area: caja11; }
+
+/* Contenedor del Personaje */
+.caja5 {
+    grid-area: caja5;
+    background-color: #fdfeb1; /* El color amarillo de fondo de la imagen */
+    position: relative; 
+    display: flex;
+    justify-content: center;
+}
+
+/* Estilo para las Orejas (Azul en tu versión, o naranja como la foto) */
+.cajas1, .cajas2 {
+    position: absolute;
+    background-color: #EFA65C; /* Color naranja de la imagen */
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    top: 20%; /* Ajusta la altura de las orejas */
+}
+
+.cajas1 { 
+    left: 41%; /* Oreja izquierda */
+}
+
+.cajas2 { 
+    right: 41%; /* Oreja derecha */
+}
+/*nota no encontre una forma de formar el oso usando solo grids haci que lo hice con stack owerflow y pedi la base con una ia
+ pero use flexbox y position para darle forma*/
+/* Estilo para la Cabeza */
+.cajas3 {
+    position: absolute;
+    background-color: #8397fb; /* Azul claro como la imagen */
+    width: 80px;
+    height: 70px;
+    border-radius: 50%;
+    top: 25%; /* Un poco abajo de las orejas */
+    z-index: 2; /* Para que esté sobre las orejas */
+    border: 1px solid rgba(0,0,0,0.2);
+}
+
+/* Estilo para el Cuerpo */
+.cajas4 {
+    position: absolute;
+    background-color: #8397fb; /* Mismo azul */
+    width: 140px; /* Más ancho que la cabeza */
+    height: 90px;
+    border-radius: 50%;
+    top: 45%; /* Debajo de la cabeza */
+    z-index: 1;
+    border: 1px solid rgba(0,0,0,0.2);
+}
+/* --- La Cabeza (Contenedor de la cara) --- */
+.cajas3 {
+    position: absolute;
+    background-color: #8397fb; /* Azul de la imagen */
+    width: 120px;
+    height: 90px;
+    border-radius: 50%;
+    top: 25%;
+    z-index: 5;
+    border: 1px solid rgba(0,0,0,0.2);
+    display: block; /* Para que los hijos se posicionen respecto a ella */
+}
+/* --- Ojos (div1 y div2) --- */
+.cajas3 .div1, .cajas3 .div2 {
+    position: absolute;
+    background-color: #EFA65C; /* Naranja como en la foto */
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    top: 30%;
+}
+
+.cajas3 .div1 { left: 25%; } /* Ojo izquierdo */
+.cajas3 .div2 { right: 25%; } /* Ojo derecho */
+
+/* --- Hocico (div3) --- */
+.cajas3 .div3 {
+    position: absolute;
+    background-color: #d1d9ff; /* Un azul más clarito para resaltar */
+    width: 45px;
+    height: 30px;
+    border-radius: 50%;
+    bottom: 15%;
+    left: 50%;
+    transform: translateX(-50%); /* Centrado horizontal perfecto */
+    border: 1px solid rgba(0,0,0,0.1);
+}
+
+/* --- Nariz (div4) --- */
+.cajas3 .div4 {
+    position: absolute;
+    background-color: #EFA65C; /* Naranja como los ojos */
+    width: 15px;
+    height: 10px;
+    border-radius: 50%;
+    top: 20%; /* Posicionada arriba dentro del hocico */
+    left: 50%;
+    transform: translateX(-50%);
+}
